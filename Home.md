@@ -3,7 +3,7 @@
 ## Project Overview
 A prototype tool leveraging Natural Language Processing to create map-based analytics for enhancing minority population engagement with the Black Political Action group. The focus is on active political engagement through geographic visualization of demographic and political data.
 
-### Mission Statement
+### Mission
 To provide resources and support for underrepresented individuals to participate in the political process, influencing policies and decisions that directly impact their lives.
 ## Enterprise Architecture Diagram
 The Black Political Action (BPA) Analytics Platform is an enterprise-scale system designed to transform civic data into actionable insights for community engagement. This document outlines the platform's enterprise architecture, demonstrating how various components work together to create a comprehensive civic engagement solution.
