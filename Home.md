@@ -1,7 +1,7 @@
 # Minnesota Political Engagement Mapping Tool
 
 ## Project Overview
-A prototype tool leveraging Natural Language Processing to create map-based analytics for enhancing minority population engagement with the MN-DFL and Black Political Action group. The focus is on active political engagement through geographic visualization of demographic and political data.
+A prototype tool leveraging Natural Language Processing to create map-based analytics for enhancing minority population engagement with the Black Political Action group. The focus is on active political engagement through geographic visualization of demographic and political data.
 
 ### Mission Statement
 To provide resources and support for underrepresented individuals to participate in the political process, influencing policies and decisions that directly impact their lives.
