@@ -5,8 +5,178 @@ A prototype tool leveraging Natural Language Processing to create map-based anal
 
 ### Mission Statement
 To provide resources and support for underrepresented individuals to participate in the political process, influencing policies and decisions that directly impact their lives.
+## Enterprise Architecture Diagram
+The Black Political Action (BPA) Analytics Platform is an enterprise-scale system designed to transform civic data into actionable insights for community engagement. This document outlines the platform's enterprise architecture, demonstrating how various components work together to create a comprehensive civic engagement solution.
 
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TB
+ subgraph Government["Government Data"]
+        CityData["City Records\nMPLS Open Data"]
+        VoterReg["Voter Registration\n& History"]
+        Census["Census & ACS\nDemographics"]
+  end
+ subgraph Community["Community Data"]
+        Social["Social Media\nSentiment"]
+        Events["Community Events\n& Programs"]
+        Services["Social Services\nUtilization"]
+  end
+ subgraph Infrastructure["Infrastructure Data"]
+        Transit["Transportation\nNetworks"]
+        Facilities["Public Facilities\n& Resources"]
+        Digital["Digital Access\n& Connectivity"]
+  end
+ subgraph DataSources["Data Ecosystem"]
+    direction TB
+        Government
+        Community
+        Infrastructure
+  end
+ subgraph DataOps["Data Operations"]
+        Collect["Automated Data\nCollection"]
+        Clean["Data Cleaning &\nValidation"]
+        Integrate["Data Integration &\nEnrichment"]
+  end
+ subgraph AI["AI & Analytics"]
+        NLP["Natural Language\nProcessing"]
+        ML["Predictive Models"]
+        Spatial["Geospatial\nAnalysis"]
+  end
+ subgraph Insights["Insight Generation"]
+        Patterns["Pattern Detection"]
+        Prediction["Future Trend\nPrediction"]
+        Impact["Impact Analysis"]
+  end
+ subgraph Intelligence["Smart Processing Systems"]
+    direction TB
+        DataOps
+        AI
+        Insights
+  end
+ subgraph Visual["Visual Tools"]
+        Maps["Interactive Maps"]
+        Dash["Real-time\nDashboards"]
+        Charts["Dynamic\nVisualizations"]
+  end
+ subgraph Interaction["User Interaction"]
+        Query["Natural Language\nQueries"]
+        Custom["Custom Report\nGeneration"]
+        Alert["Alert System"]
+  end
+ subgraph Action["Action Center"]
+        Strategy["Outreach Strategy\nPlanning"]
+        Resource["Resource\nAllocation"]
+        Track["Progress\nTracking"]
+  end
+ subgraph Interface["Engagement Platform"]
+    direction TB
+        Visual
+        Interaction
+        Action
+  end
+ subgraph Impact["Community Impact"]
+    direction TB
+        Engagement["Enhanced Voter\nEngagement"]
+        Resources["Optimized Resource\nDistribution"]
+        Access["Improved Service\nAccessibility"]
+        Voice["Amplified Community\nVoice"]
+  end
+    Government --> DataOps
+    Community --> DataOps
+    Infrastructure --> DataOps
+    DataOps --> AI
+    AI --> Insights
+    Insights --> Visual & Interaction
+    Visual --> Action
+    Interaction --> Action
+    Action --> Impact
+    Collect -- "Real-time\nProcessing" --> ML
+    ML -- Dynamic\nInsights --> Strategy
+    Strategy -- Targeted\nAction --> Engagement
+    style Impact fill:#fff9c4
+    style Government fill:#e3f2fd
+    style DataOps fill:#fff3e0
+    style Community fill:#f3e5f5
+    style Infrastructure fill:#e8f5e9
+    style AI fill:#fce4ec
+    style Insights fill:#e1f5fe
+    style Visual fill:#f1f8e9
+    style Interaction fill:#fff3e0
+    style Action fill:#e8eaf6
+```
 ## Technical Stack
+```mermaid
+flowchart TB
+    subgraph Frontend ["Frontend (React 19.0.0 + TypeScript 5.7.2)"]
+        direction TB
+        Vite["Vite 6.0.6\nBuild System"]
+        ReactComp["React Components"]
+        subgraph MapComponents ["Mapping Components"]
+            Leaflet["Leaflet 1.9.4"]
+            ReactLeaflet["react-leaflet 5.0.0"]
+            LeafletDraw["leaflet-draw 1.0.4"]
+            LeafletHeat["leaflet.heat 0.2.0"]
+        end
+        subgraph UIComponents ["UI Components"]
+            Radix["@radix-ui/react-slider"]
+            ShadcnUI["@shadcn/ui"]
+        end
+    end
+
+    subgraph Backend ["Backend (Node.js + Express 4.21.2)"]
+        direction TB
+        Express["Express Server"]
+        subgraph APIRoutes ["API Routes"]
+            HelloAPI["/api/hello\nHealth Check"]
+            TestAPI["/api/test\nDatabase Test"]
+            GPTAPI["/api/gpt\nGPT Integration"]
+            EngagementAPI["/api/engagement-data\nCivic Metrics"]
+        end
+        subgraph Services ["Services"]
+            OpenAI["OpenAI GPT-4\nIntegration"]
+            CORS["CORS Middleware"]
+            StaticServe["Static File\nServing"]
+        end
+    end
+
+    subgraph Database ["Database Layer"]
+        PostgreSQL[(PostgreSQL DB)]
+        subgraph Tables ["Key Tables"]
+            TestTable["test_table"]
+            CivicTable["civic_engagement"]
+        end
+    end
+
+    subgraph DevTools ["Development Tools"]
+        ESLint["ESLint 9.17.0"]
+        TSConfig["TypeScript Config"]
+        ViteConfig["Vite Config"]
+    end
+
+    %% Frontend Connections
+    ReactComp --> MapComponents
+    ReactComp --> UIComponents
+    Vite --> ReactComp
+
+    %% Backend Connections
+    Express --> APIRoutes
+    Express --> Services
+    APIRoutes --> PostgreSQL
+    GPTAPI --> OpenAI
+
+    %% Database Connections
+    PostgreSQL --> Tables
+
+    %% Development Connections
+    DevTools --> Frontend
+    DevTools --> Backend
+
+    %% API Connections
+    Frontend --> Express
+```
 
 ### Core Technologies
 - React 19.0.0
@@ -41,6 +211,7 @@ To provide resources and support for underrepresented individuals to participate
 - @vitejs/plugin-react 4.3.4
 - @vitejs/plugin-react-swc 3.7.2
 - TypeScript ESLint configuration
+
 
 ## Current Implementation Status
 
