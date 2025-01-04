@@ -117,15 +117,81 @@ Incorporating leaflet-draw for:
 3. Create efficient data update mechanisms
 4. Ensure secure handling of demographic data
 
-## Next Steps
-1. Map positioning adjustments
-2. GeoJSON integration
-3. Implementation of zoom constraints
-4. Development of NLP query handling
-5. Integration of initial demographic datasets
+## API Endpoints
 
-## Infrastructure
-- Version Control: GitHub
-- Hosting: Render
-- Database: PostgreSQL
-- API Integration: OpenAI for NLP functionality
+### Available Routes
+
+#### GET `/api/hello`
+- Basic health check endpoint
+- Returns: `{ message: 'Hello from the backend!' }`
+
+#### GET `/api/test`
+- Retrieves test data from PostgreSQL
+- Returns: Array of test table rows
+- Error handling: 500 status for database errors
+
+#### POST `/api/gpt`
+- Integrates with OpenAI GPT-4
+- Request body: `{ prompt: string }`
+- Returns: AI-generated response
+- Error handling: 
+  - 400 for missing prompt
+  - 500 for OpenAI API errors
+
+#### GET `/api/engagement-data`
+- Retrieves civic engagement metrics
+- Returns: Array of `{ latitude, longitude, intensity }`
+- Used for heatmap visualization
+- Error handling: 500 status for database errors
+
+### Server Configuration
+```javascript
+// Environment Configuration
+PORT = process.env.PORT || 3000
+DATABASE_URL = PostgreSQL connection string
+OPENAI_API_KEY = OpenAI API key
+
+// Middleware
+express.json() - Parse JSON bodies
+cors() - Enable CORS
+express.static() - Serve static files
+
+// Static File Serving
+- Serves React build from 'dist' directory
+- Fallback to index.html for client-side routing
+```
+
+## Infrastructure & Deployment
+
+### Hosting Environment
+- **Production Site**: https://civic-engagement-map.onrender.com/
+- **Render Project Dashboard**: https://dashboard.render.com/project/prj-ctqpjpggph6c73cmatag
+- **Platform**: Render
+- **Database**: PostgreSQL with SSL configuration
+
+### Server Implementation
+```javascript
+// Server Configuration
+import express from 'express';
+import { Pool } from 'pg';
+import { OpenAI } from "openai";
+import cors from 'cors';
+
+// Database Connection
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+});
+
+// API Endpoints
+- /api/hello: Basic health check
+- /api/test: Database test endpoint
+- /api/gpt: OpenAI integration
+- /api/engagement-data: Civic engagement metrics
+```
+
+### API Integration
+- OpenAI GPT-4 for natural language processing
+- PostgreSQL for data storage
+- Express middleware for routing
+- CORS enabled for cross-origin requests
