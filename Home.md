@@ -1,125 +1,82 @@
 # Minnesota Political Engagement Mapping Tool
 
 ## Project Overview
-This tool aims to increase political engagement among minority populations in Minnesota through interactive geographic visualization and data analysis. The project supports the MN-DFL and Black Political Action group's mission to enhance representation and participation in the political process for underrepresented communities.
+A prototype tool leveraging Natural Language Processing to create map-based analytics for enhancing minority population engagement with the MN-DFL and Black Political Action group. The focus is on active political engagement through geographic visualization of demographic and political data.
 
 ### Mission Statement
-To provide data-driven, geographically-focused resources that help identify and engage underrepresented populations in Minnesota's political process, ultimately influencing policies and decisions that directly impact their lives.
+To provide resources and support for underrepresented individuals to participate in the political process, influencing policies and decisions that directly impact their lives.
 
 ## Technical Stack
 
-### Backend Infrastructure
-- **Database**: PostgreSQL
-- **Hosting**: Render
-- **Version Control**: GitHub
-- **Runtime Environment**: Node.js
+### Core Technologies
+- React 19.0.0
+- TypeScript 5.7.2
+- Vite 6.0.6 with SWC
+- Node.js
+- PostgreSQL (pg 8.13.1)
 
-### Frontend Technologies
-- **Framework**: React with TypeScript
-- **Build Tool**: Vite with SWC
-- **Mapping Library**: Leaflet (with heatmap capabilities)
-- **Development Environment**: Visual Studio Code on Windows 11
+### Development Environment
+- Visual Studio Code
+- Windows 11
+- ESLint 9.17.0
 
-### AI/ML Components
-- **Natural Language Processing**: OpenAI integration
-- **Language Models**: LLM for query processing and analysis
+### Frontend Dependencies
+- react-dom 19.0.0
+- @shadcn/ui 0.0.4
+- @radix-ui/react-slider 1.2.2
 
-## Current Implementation
+### Mapping Technologies
+- leaflet 1.9.4
+- react-leaflet 5.0.0
+- leaflet-draw 1.0.4
+- leaflet.heat 0.2.0
 
-### Interactive Map Component
-The current implementation focuses on a robust mapping interface using Leaflet with React. Key features include:
+### Backend & API
+- express 4.21.2
+- axios 1.7.9
+- cors 2.8.5
+- openai 4.77.0
+- dotenv 16.4.7
 
-1. **District Visualization**
-- Interactive congressional district overlays
-- Dynamic color coding for different metrics
-- Toggleable layer controls for different data views
+### Build & Development Tools
+- @vitejs/plugin-react 4.3.4
+- @vitejs/plugin-react-swc 3.7.2
+- TypeScript ESLint configuration
 
-2. **Navigation Controls**
-```typescript
-<MapContainer
-  center={[44.95, -93.25]}
-  zoom={8}
-  zoomControl={false}
-  style={{ height: '100%', width: '100%' }}
->
-  // Various mapping components
-</MapContainer>
-```
+## Current Implementation Status
 
-3. **Data Integration**
-- GeoJSON support for district boundaries
-- Population demographics display
-- Voter turnout visualization
+### Map Interface Features
+Currently implementing basic map functionality:
+- Congressional district visualization
+- Layer controls
+- Navigation elements
+- Base map configuration
 
-### User Interface Elements
-The interface combines several interactive components:
-- Layer toggling for different data views
-- Navigation controls for map manipulation
-- Information popups for district details
+### Data Integration Goals
+Planning to incorporate data metrics including:
+- Immigration status
+- Incarceration data
+- Registered/unregistered voters
+- Active engagement metrics
+- Additional metrics as identified
 
-## Planned Features
+## Immediate Development Focus
 
-### Data Integration
-1. Minnesota Secretary of State GeoJSON Integration
-- Source: https://www.sos.state.mn.us/election-administration-campaigns/data-maps/geojson-files/
-- Implementation: Direct GeoJSON loading for precise boundary definitions
-
-### Metrics to be Tracked
-1. **Voter Status**
-   - Registered voters
-   - Unregistered eligible voters
-   - Historical turnout
-
-2. **Demographics**
-   - Immigration status
-   - Incarceration data
-   - Economic indicators
-
-3. **Engagement Metrics**
-   - Political participation rates
-   - Community organization membership
-   - Event attendance
-
-### User Interface Improvements
-1. **Map Adjustments**
-   - Optimize map positioning relative to navigation
-   - Set Minnesota-specific zoom constraints
-   - Implement responsive design for various screen sizes
-
-2. **Natural Language Interface**
-   - Implementation of text-based queries
-   - Integration with OpenAI for query processing
-   - Context-aware response generation
-
-## Development Roadmap
-
-### Immediate Tasks
+### Map Functionality
 1. Adjust map positioning to prevent navigation overlap
-2. Integrate Minnesota SOS GeoJSON files
-3. Implement state-specific zoom constraints
+2. Integration of Minnesota Secretary of State GeoJSON files from:
+   https://www.sos.state.mn.us/election-administration-campaigns/data-maps/geojson-files/
+3. Implementation of Minnesota-specific zoom constraints
 
-### Medium-term Goals
-1. Develop NLP query processing
-2. Create demographic data overlays
-3. Implement heatmap visualizations
+### User Interface
+- Text prompt interface utilizing NLP/LLM for logic
+- Intuitive controls for data layer toggling
+- Responsive design considerations
 
-### Long-term Objectives
-1. Full metrics integration
-2. Community engagement tracking
-3. Predictive analytics for engagement opportunities
-
-## Technical Implementation Details
+## Technical Implementation Notes
 
 ### Map Configuration
-Current map implementation uses Leaflet with React bindings:
-```typescript
-const [districtData, setDistrictData] = useState<FeatureCollection<Polygon, DistrictProperties> | null>(null);
-const [selectedLayer, setSelectedLayer] = useState('turnout');
-const [timeframe, setTimeframe] = useState('2024');
-```
-
-### Data Structure
-District properties interface:
+Current implementation utilizes react-leaflet with custom controls:
 ```typescript
 interface DistrictProperties {
   DISTRICT: string;
@@ -135,41 +92,41 @@ interface DistrictProperties {
 }
 ```
 
-## Contribution Guidelines
+### Heat Map Capability
+Using leaflet.heat for visualization of:
+- Population density
+- Voter turnout
+- Engagement metrics
 
-### Code Style
-- Use TypeScript for all new components
-- Maintain consistent documentation
-- Follow React best practices
-- Implement proper error handling
+### Drawing Tools
+Incorporating leaflet-draw for:
+- Custom area selection
+- District analysis
+- Geographic targeting
 
-### Data Security
-- Ensure proper handling of sensitive demographic data
-- Implement appropriate access controls
-- Regular security audits
+## Project Goals
 
-## Project Goals and Impact
+### Primary Objectives
+1. Create an accessible tool for visualizing political engagement data
+2. Support minority population participation in political processes
+3. Provide data-driven insights for community outreach
+4. Enable geographic-based analysis of participation metrics
 
-### Community Engagement
-- Increase political participation in underrepresented communities
-- Provide data-driven insights for engagement strategies
-- Enable targeted resource allocation
+### Technical Objectives
+1. Implement natural language query processing
+2. Develop responsive map visualizations
+3. Create efficient data update mechanisms
+4. Ensure secure handling of demographic data
 
-### Measurable Outcomes
-1. Increased voter registration rates
-2. Higher political event participation
-3. More diverse community representation
-4. Enhanced policy awareness
+## Next Steps
+1. Map positioning adjustments
+2. GeoJSON integration
+3. Implementation of zoom constraints
+4. Development of NLP query handling
+5. Integration of initial demographic datasets
 
-## Future Considerations
-1. Mobile application development
-2. Real-time data updates
-3. Integration with additional data sources
-4. Enhanced predictive modeling
-5. Community feedback integration
-
-## Resources and References
-1. Minnesota Secretary of State GeoJSON resources
-2. Census demographic data
-3. Voting rights documentation
-4. Community organization directories
+## Infrastructure
+- Version Control: GitHub
+- Hosting: Render
+- Database: PostgreSQL
+- API Integration: OpenAI for NLP functionality
