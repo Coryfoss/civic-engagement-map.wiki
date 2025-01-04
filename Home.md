@@ -17,7 +17,6 @@ To provide resources and support for underrepresented individuals to participate
 
 ### Development Environment
 - Visual Studio Code
-- Windows 11
 - ESLint 9.17.0
 
 ### Frontend Dependencies
