@@ -278,7 +278,7 @@ Incorporating leaflet-draw for:
 
 ### Primary Objectives
 1. Create an accessible tool for visualizing political engagement data
-2. Support minority population participation in political processes
+2. Support under represented population participation in political processes
 3. Provide data-driven insights for community outreach
 4. Enable geographic-based analysis of participation metrics
 
