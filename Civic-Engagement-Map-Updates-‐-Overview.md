@@ -1,7 +1,7 @@
 # Project Updates: Geometry Validation and Dynamic Enhancements
 
 ## Introduction
-This page outlines recent updates to the **Civic Engagement Map** project. These updates focus on improving the accuracy and reliability of district geometries, dynamic rendering features, and overall functionality.
+These updates focus on improving the accuracy and reliability of district geometries, dynamic rendering features, and overall functionality.
 
 Key progress includes:
 - Validating and correcting district boundary files using external tools.
