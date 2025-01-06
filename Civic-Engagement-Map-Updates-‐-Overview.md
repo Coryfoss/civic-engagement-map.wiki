@@ -11,7 +11,7 @@ Key progress includes:
 ---
 
 ## Tools and Resources
-During this phase, we utilized several tools to validate and refine the GeoJSON files and to test the updated geometries:
+During this phase, we utilized a couple of tools to validate and refine the GeoJSON files and to test the updated geometries:
 - [**[OSM Boundaries](https://osm-boundaries.com/map)**](https://osm-boundaries.com/map): A useful tool for extracting state and district boundary data.
 - [**[GeoJSON.io](https://geojson.io/)**](https://geojson.io/): Instrumental in visualizing and editing GeoJSON files for validation.
 
